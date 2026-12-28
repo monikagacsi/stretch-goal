@@ -204,8 +204,6 @@ Even the smallest effort gets a colour, and rest days don't break your run.
 
 ## How it was built
 
-Stretch Goal began with a simple wish: one place to follow workouts and goals, that is easy to repeat for the next month or the next year. Every page was designed and revised before any code was written.
-
 - **TypeScript** and the official Obsidian API, bundled with esbuild. No other libraries end up in the plugin.
 - **Plain text first.** The logic in `src/core` knows nothing about Obsidian, `src/store.ts` reads and writes the notes, and `src/pages` draws the pages.
 - **Tested in the real app.** 38 tests check the logic, and 31 more click through every page in a real copy of Obsidian and check what is saved.
