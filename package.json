@@ -1,0 +1,26 @@
+{
+  "name": "stretch-goal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An Obsidian plugin to set a fitness goal, plan it and follow it through.",
+  "type": "module",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit && node esbuild.config.mjs production",
+    "test": "vitest run",
+    "lint": "eslint src",
+    "test:app": "npm run build && node tests/app/run.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-obsidianmd": "^0.6.0",
+    "obsidian": "^1.16.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "5.9",
+    "typescript-eslint": "^8.78.0",
+    "vitest": "^5.1.2"
+  }
+}
