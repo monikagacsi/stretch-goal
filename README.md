@@ -65,7 +65,7 @@ Tell it how active you are, what hurts and what you have at home, so your plan c
 
 ![The Before page: goal, length, daily minimum, activity level, sore spots, equipment and measurements](docs/images/before.png)
 
-> **Tip:** the daily minimum can take turns. Write `Yoga, 5 min / Stretch, 5 min` and you get yoga one day and stretching the next.
+> **Tip:** the daily minimum can take turns. Write `Yoga, 5 min / Stretch, 5 min` and you get yoga one day and stretching the next. To get an **Open** button for a video or link, add the workout with **From your library**, just below the text.
 
 ### 2. Plan: make it yours
 
@@ -206,7 +206,7 @@ Even the smallest effort gets a colour, and rest days don't break your run.
 
 - **TypeScript** and the official Obsidian API, bundled with esbuild. No other libraries end up in the plugin.
 - **Plain text first.** The logic in `src/core` knows nothing about Obsidian, `src/store.ts` reads and writes the notes, and `src/pages` draws the pages.
-- **Tested in the real app.** 38 tests check the logic, and 31 more click through every page in a real copy of Obsidian and check what is saved.
+- **Tested in the real app.** 39 tests check the logic, and 33 more click through every page in a real copy of Obsidian and check what is saved.
 
 ### Build it yourself
 

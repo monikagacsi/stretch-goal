@@ -130,6 +130,19 @@ await test("changes a workout", async () => {
 	await page.locator(".modal").getByRole("button", { name: "Save", exact: true }).click();
 	await saved("Stretch Goal/Library.md", /3 \| Strong legs \| Lower body \| 20 min/);
 });
+await test("adds a library workout to the daily minimum, and opens it from the day", async () => {
+	await tab("Before");
+	await view.getByLabel("From your library").selectOption({ label: "Core in 15" });
+	await press("Add to daily minimum");
+	await saved(`${goal}/Before.md`, /daily-minimum:\n  - Morning stretch, 10 min\n  - Core in 15, 15 min\n/);
+	await tab("Progress");
+	await view.getByRole("button", { name: "Open Core in 15" }).waitFor();
+	await shot("2-minimum");
+	await tab("Before");
+	await fill("Daily minimum", "Morning stretch, 10 min");
+	await saved(`${goal}/Before.md`, /daily-minimum:\n  - Morning stretch, 10 min\nlevel/);
+	await tab("Plan");
+});
 await test("puts the week and the person in the prompt, but no measurements", async () => {
 	await view.getByLabel("Sunday").selectOption("rest");
 	await saved(`${goal}/Plan.md`, /Usual week \| normal, long, minimum, normal, normal, long, rest/);

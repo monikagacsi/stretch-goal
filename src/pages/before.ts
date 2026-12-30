@@ -2,7 +2,7 @@ import { formatDate, dayDate, isIsoDate } from "../core/dates";
 import { readNumber, unitLabel } from "../core/text";
 import { GOAL_LENGTHS, PHOTO_SIDES, type Goal } from "../core/types";
 import { MeasurementsModal } from "../modals";
-import { button, chips, field, group, linesOf, note, pageTitle, row, section } from "../ui";
+import { button, chips, dropdown, field, group, linesOf, note, pageTitle, row, section } from "../ui";
 import type { PageContext } from "../view";
 import { SIDE_NAMES, photoSlot } from "./photos";
 
@@ -53,6 +53,16 @@ export function renderBefore(body: HTMLElement, ctx: PageContext): void {
 		note: "The small thing you do every day except rest days. One per line. To take turns, write: Yoga, 5 min / Stretch, 5 min",
 		onSave: (v) => update({ minimum: linesOf(v) }),
 	});
+	if (data.library.length) {
+		// Written as "name, minutes", which is how the day finds the workout to open.
+		const line = row(about);
+		const pick = dropdown(line, "From your library", data.library.map((w) => ({
+			value: w.minutes ? `${w.title}, ${w.minutes} min` : w.title, text: w.title,
+		})), "", () => undefined);
+		pick.selectedIndex = 0;
+		button(line, "Add to daily minimum", () => update((g) => ({ minimum: [...g.minimum, pick.value] })));
+		about.createDiv({ cls: "sg-muted", text: "Workouts you add from your library get an Open button on the day." });
+	}
 
 	const you = section(body, "About you", "This helps the chatbot make a plan that suits you. You can skip any of it.");
 	chips(group(you, "How active are you now?"), "How active are you now?", options(LEVELS), (v) => v === goal.level, (v) => update({ level: v === goal.level ? "" : v }));

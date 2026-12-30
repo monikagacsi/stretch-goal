@@ -1,6 +1,6 @@
 {
   "name": "stretch-goal",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "An Obsidian plugin to set a fitness goal, plan it and follow it through.",
   "type": "module",

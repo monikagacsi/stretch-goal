@@ -63,8 +63,8 @@
 .stretch-goal .sg-field { display: flex; flex-direction: column; gap: 6px; }
 .stretch-goal .sg-field :is(input, textarea), .stretch-goal-modal .sg-field :is(input, textarea) { width: 100%; min-height: 38px; height: auto; font-size: inherit; resize: vertical; }
 .stretch-goal .sg-field input[type="date"] { width: auto; align-self: flex-start; }
-.stretch-goal .sg-dropdown { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.stretch-goal .sg-dropdown select { min-height: 36px; height: auto; max-width: 100%; }
+.stretch-goal .sg-dropdown { display: inline-flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; max-width: 100%; }
+.stretch-goal .sg-dropdown select { min-width: 0; min-height: 36px; height: auto; max-width: 100%; }
 .stretch-goal .sg-check, .stretch-goal-modal .sg-check { display: flex; gap: 12px; align-items: center; min-height: 40px; cursor: pointer; }
 .stretch-goal input[type="checkbox"] { flex: none; margin: 0; --checkbox-size: 22px; --checkbox-color: var(--sg-accent); --checkbox-color-hover: var(--sg-accent); --checkbox-marker-color: var(--sg-on-accent); }
 .stretch-goal .sg-keep { gap: 0 28px; }

@@ -26,6 +26,12 @@ describe("a day", () => {
 		expect([1, 2, 3].map((d) => itemsForDay(c, d)[0]?.title)).toEqual(["Yoga", "Core in 15", "Yoga"]);
 		expect(itemsForDay(c, 2)[0]).toMatchObject({ minutes: 15, source: "https://example.com/core" });
 	});
+	it("opens a library workout in the minimum, also when its name has minutes, commas or brackets", () => {
+		const titles = ["10 min standing abs", "Stretch, Strengthen and Move", "Stop Elbow Pain! [Golfer’s Elbow]", "15 Min. Hamstrings"];
+		const own = titles.map((title, i) => ({ id: i + 1, title, focus: "Mobility", minutes: 12, source: `Workouts/${i}.mp4` }));
+		const c = { ...ctx(), library: own, goal: goal({ minimum: titles.map((t) => `${t}, 12 min`) }) };
+		expect(itemsForDay(c, 3).map((i) => i.source)).toEqual(own.map((w) => w.source));
+	});
 	it("shares out minutes, and ticks twins separately", () => {
 		const items = itemsForDay(ctx(tick([5, "Easy run"])), 5).filter((i) => !i.isMinimum);
 		expect(items.map((i) => [i.minutes, i.done])).toEqual([[18, true], [18, false]]);
