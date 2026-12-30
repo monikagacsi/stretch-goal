@@ -3,12 +3,12 @@ import { spawn } from "node:child_process";
 import { cp, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { chromium } from "playwright-core";
 
 const places = ["/Applications/Obsidian.app/Contents/MacOS/Obsidian", "/usr/bin/obsidian", `${process.env.LOCALAPPDATA ?? ""}\\Programs\\Obsidian\\Obsidian.exe`];
 
-export async function startObsidian(port = 9411) {
+export async function startObsidian(port = Number(process.env.PORT ?? 9411)) {
 	const binary = process.env.OBSIDIAN_PATH ?? places.find((p) => existsSync(p));
 	if (!binary) throw new Error("Obsidian was not found. Set OBSIDIAN_PATH to the app.");
 	const root = await mkdtemp(join(tmpdir(), "stretch-goal-"));
@@ -19,6 +19,9 @@ export async function startObsidian(port = 9411) {
 	await mkdir(profile, { recursive: true });
 	for (const file of ["main.js", "manifest.json", "styles.css"]) await cp(file, join(plugin, file));
 	await writeFile(join(profile, "obsidian.json"), JSON.stringify({ vaults: { a1b2c3d4e5f60718: { path: vault, ts: 1, open: true } }, updateDisabled: true }));
+
+	// A newer version than the installed app, such as obsidian-1.16.2.asar from the folder where Obsidian keeps its updates.
+	if (process.env.OBSIDIAN_ASAR) await cp(process.env.OBSIDIAN_ASAR, join(profile, basename(process.env.OBSIDIAN_ASAR)));
 
 	const app = spawn(binary, [`--user-data-dir=${profile}`, `--remote-debugging-port=${port}`, "--no-sandbox", "--disable-gpu"], { stdio: "ignore" });
 	let browser;

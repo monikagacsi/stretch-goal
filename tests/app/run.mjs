@@ -7,6 +7,7 @@ import { startObsidian } from "./obsidian.mjs";
 const shots = process.env.SHOTS;
 const o = await startObsidian();
 const { page } = o;
+console.log(`Obsidian ${await page.evaluate(() => document.title.match(/[\d.]+$/)?.[0])}`);
 page.setDefaultTimeout(4000);
 let passed = 0;
 let failed = 0;
@@ -159,6 +160,8 @@ await test("reads a messy answer and asks about what does not fit", async () => 
 	await shot("2-plan-check");
 	assert.equal(await view.getByRole("button", { name: "Save plan" }).isDisabled(), true);
 	await view.getByLabel("Use instead of workout 9").selectOption({ label: "Core in 15" });
+	// The page can be drawn again at any time, and the choice has to survive that.
+	await page.evaluate(() => window.app.workspace.getLeavesOfType("stretch-goal-view")[0].view.draw());
 	await press("Use this");
 	await press("Fill from other weeks");
 	await press("Save plan");
@@ -328,6 +331,25 @@ await test("explains broken properties instead of showing an empty page", async 
 		await window.app.vault.modify(file, (await window.app.vault.read(file)).replace("reached: [oops\nbad: : :", "reached:"));
 	});
 	await view.locator(".sg-tab").first().waitFor();
+});
+await test("shows the settings and saves a change", async () => {
+	const names = ["Folder for new goals", "Colour", "Units for new goals", "Open goal notes as pages"];
+	await page.evaluate(() => { window.app.setting.open(); window.app.setting.openTabById("stretch-goal"); });
+	// Newer versions of Obsidian open the settings in a window of their own.
+	let settings;
+	await until(async () => {
+		for (const p of page.context().pages()) if (await p.locator(".setting-item-name", { hasText: names[0] }).count()) settings = p;
+		return !!settings;
+	}, "the settings open");
+	const row = (name) => settings.locator(".setting-item").filter({ has: settings.locator(".setting-item-name").getByText(name, { exact: true }) });
+	for (const name of names) assert.equal(await row(name).count(), 1, name);
+	if (shots) await settings.screenshot({ path: join(shots, "7-settings.png") });
+	const colour = row("Colour").locator("select").first();
+	await colour.selectOption("sea");
+	await saved(".obsidian/plugins/stretch-goal/data.json", /"colour": "sea"/);
+	await until(() => page.evaluate(() => !!document.querySelector(".stretch-goal.sg-colour-sea")), "the open page changes colour");
+	await colour.selectOption("length");
+	await page.evaluate(() => window.app.setting.close());
 });
 await test("works and fits in the phone version of Obsidian", async () => {
 	await page.setViewportSize({ width: 390, height: 844 });

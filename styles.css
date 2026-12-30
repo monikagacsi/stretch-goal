@@ -37,7 +37,7 @@
 .stretch-goal .sg-muted { color: var(--text-muted); }
 .stretch-goal .sg-small { font-size: var(--font-ui-small); }
 .stretch-goal .sg-label { font-weight: 600; }
-.stretch-goal .sg-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.stretch-goal .sg-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; white-space: nowrap; }
 .stretch-goal .sg-note { padding: 12px 14px; border-radius: var(--radius-m); background: color-mix(in srgb, var(--sg-3) 18%, var(--background-primary)); display: flex; flex-direction: column; gap: 12px; }
 .stretch-goal .sg-panel { padding: 20px; border-radius: var(--radius-l); background: var(--background-secondary); display: flex; flex-direction: column; gap: 12px; }
 .stretch-goal .sg-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px 48px; align-items: start; }

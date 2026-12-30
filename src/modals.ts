@@ -123,7 +123,7 @@ export class FilesModal extends Modal {
 		draw();
 		new Setting(this.contentEl)
 			.addButton((b) => b.setButtonText("Choose all shown").onClick(() => {
-				list.findAll("input").forEach((el) => { if (el.instanceOf(HTMLInputElement) && !el.checked) el.click(); });
+				list.querySelectorAll("input").forEach((el) => { if (!el.checked) el.click(); });
 			}))
 			.addButton((b) => b.setButtonText("Add").setCta().onClick(async () => {
 				if (!this.chosen.size) { new Notice("Choose at least one file."); return; }

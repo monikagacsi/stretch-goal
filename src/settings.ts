@@ -22,45 +22,58 @@ export class StretchGoalSettingTab extends PluginSettingTab {
 		super(app, plugin);
 	}
 
-	override display(): void {
-		const { containerEl, plugin } = this;
-		containerEl.empty();
-		new Setting(containerEl)
-			.setName("Folder for new goals")
-			.setDesc("You can move goals anywhere in your vault later. They will still be found.")
-			.addText((text) => text
+	/** Obsidian 1.13 and later shows these itself, and finds them in its settings search. */
+	override getSettingDefinitions(): { name: string; desc?: string; render: (setting: Setting) => void }[] {
+		const { plugin } = this;
+		return [{
+			name: "Folder for new goals",
+			desc: "You can move goals anywhere in your vault later. They will still be found.",
+			render: (setting) => void setting.addText((text) => text
 				.setPlaceholder(DEFAULT_SETTINGS.folder)
 				.setValue(plugin.settings.folder)
 				.onChange(async (value) => {
 					plugin.settings.folder = value.trim() || DEFAULT_SETTINGS.folder;
 					await plugin.saveSettings();
-				}));
-		new Setting(containerEl)
-			.setName("Colour")
-			.setDesc("Each goal length has its own colour, or you can use one colour for all.")
-			.addDropdown((drop) => {
+				})),
+		}, {
+			name: "Colour",
+			desc: "Each goal length has its own colour, or you can use one colour for all.",
+			render: (setting) => void setting.addDropdown((drop) => {
 				for (const c of ["length", ...COLOURS] as const) drop.addOption(c, COLOUR_NAMES[c]);
 				drop.setValue(plugin.settings.colour).onChange(async (value) => {
 					plugin.settings.colour = value as Colour | "length";
 					await plugin.saveSettings();
 				});
-			});
-		new Setting(containerEl)
-			.setName("Units for new goals")
-			.addDropdown((drop) => drop
+			}),
+		}, {
+			name: "Units for new goals",
+			render: (setting) => void setting.addDropdown((drop) => drop
 				.addOption("metric", "Kilograms and centimetres")
 				.addOption("imperial", "Pounds and inches")
 				.setValue(plugin.settings.units)
 				.onChange(async (value) => {
 					plugin.settings.units = value as Units;
 					await plugin.saveSettings();
-				}));
-		new Setting(containerEl)
-			.setName("Open goal notes as pages")
-			.setDesc("Turn this off to see the plain notes when you open them from the file list.")
-			.addToggle((toggle) => toggle.setValue(plugin.settings.openAsPages).onChange(async (value) => {
-				plugin.settings.openAsPages = value;
-				await plugin.saveSettings();
-			}));
+				})),
+		}, {
+			name: "Open goal notes as pages",
+			desc: "Turn this off to see the plain notes when you open them from the file list.",
+			render: (setting) => void setting.addToggle((toggle) => toggle
+				.setValue(plugin.settings.openAsPages)
+				.onChange(async (value) => {
+					plugin.settings.openAsPages = value;
+					await plugin.saveSettings();
+				})),
+		}];
+	}
+
+	/** Shows the same settings in Obsidian before 1.13. */
+	override display(): void {
+		this.containerEl.empty();
+		for (const { name, desc, render } of this.getSettingDefinitions()) {
+			const setting = new Setting(this.containerEl).setName(name);
+			if (desc) setting.setDesc(desc);
+			render(setting);
+		}
 	}
 }

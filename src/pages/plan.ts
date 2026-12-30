@@ -180,7 +180,7 @@ function read(ctx: PageContext): void {
 	const result = readAnswer({ text: memory.answer, totalDays, start: goal.start, setup: plan.setup, source: plan.source, library });
 	memory.showLeftOut = false;
 	memory.openWeek = 1;
-	memory.draft = result.days.length ? { days: result.days, weeks: result.weeks, result, settled: new Set() } : null;
+	memory.draft = result.days.length ? { days: result.days, weeks: result.weeks, result, settled: new Set(), instead: new Map() } : null;
 	if (!result.days.length) {
 		new Notice("No days found. Each day needs its own line, such as: Day 1 | normal | 3, 2");
 	} else if (memory.draft && plan.source !== "existing" && daysToAskFor(totalDays) < totalDays && result.lastDay === REPEATED_DAYS) {
@@ -203,9 +203,9 @@ function questions(ctx: PageContext, draft: Draft): Question[] {
 		list.push({
 			id: `unknown ${id}`, text: `Workout ${id} is not in your list. It is used on day ${ranges(days)}.`,
 			actions: (el, settle) => {
-				let by = library[0]?.id ?? 0;
+				let by = (library.find((w) => w.id === draft.instead.get(id)) ?? library[0])?.id ?? 0;
 				if (by) {
-					dropdown(el, `Use instead of workout ${id}`, library.map((w) => ({ value: String(w.id), text: w.title })), String(by), (v) => { by = Number(v); }, false);
+					dropdown(el, `Use instead of workout ${id}`, library.map((w) => ({ value: String(w.id), text: w.title })), String(by), (v) => { by = Number(v); draft.instead.set(id, by); }, false);
 					button(el, "Use this", () => settle(() => { draft.days = replaceUnknown(draft.days, id, by); }), { key: `use ${id}` });
 				}
 				button(el, "Leave it out", () => settle(() => { draft.days = replaceUnknown(draft.days, id, null); }), { key: `drop ${id}` });

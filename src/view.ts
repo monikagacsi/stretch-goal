@@ -22,6 +22,8 @@ export interface Draft {
 	result: ReadResult;
 	/** Questions the user has answered. */
 	settled: Set<string>;
+	/** The workout picked to replace one that is not in the list, by its number. Kept here because the page can be drawn again at any time. */
+	instead: Map<number, number>;
 }
 /** What the page remembers while it is open. */
 export interface PageMemory {
@@ -156,8 +158,8 @@ export class StretchGoalView extends ItemView {
 
 		const el = this.contentEl;
 		const scroll = toTop ? 0 : el.scrollTop;
-		const active = el.ownerDocument.activeElement;
-		const key = active?.instanceOf(HTMLElement) && el.contains(active) ? active.dataset["sgKey"] : undefined;
+		const active = el.ownerDocument.activeElement as HTMLElement | null;
+		const key = active && el.contains(active) ? active.dataset["sgKey"] : undefined;
 		const caret = isTextField(active) ? [active.selectionStart, active.selectionEnd] as const : null;
 		this.dateShown = todayIso();
 		el.empty();
@@ -234,5 +236,5 @@ export class StretchGoalView extends ItemView {
 
 type TextField = HTMLInputElement | HTMLTextAreaElement;
 function isTextField(el: Element | null | undefined): el is TextField {
-	return !!el && (el.instanceOf(HTMLTextAreaElement) || (el.instanceOf(HTMLInputElement) && !["checkbox", "file"].includes(el.type)));
+	return !!el?.matches("textarea, input:not([type=checkbox], [type=file])");
 }

@@ -1,7 +1,7 @@
 {
 	"id": "stretch-goal",
 	"name": "Stretch Goal",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"minAppVersion": "1.7.2",
 	"description": "Set a fitness goal, plan it with any chatbot or by hand, tick off each day and compare before and after.",
 	"author": "monikagacsi",
